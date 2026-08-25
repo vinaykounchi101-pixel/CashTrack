@@ -1,0 +1,245 @@
+.analytics-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.analytics-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+
+.svg-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) 0;
+}
+
+.analytics-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 500px;
+}
+
+.chart-grid-line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.chart-line {
+  stroke: var(--primary);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 6px color-mix(in oklab, var(--primary) 15%, transparent));
+}
+
+.chart-dot {
+  fill: var(--card);
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  transition: r var(--dur-fast) var(--ease-out), fill var(--dur-fast) var(--ease-out);
+}
+
+.chart-dot:hover {
+  fill: var(--primary);
+}
+
+.chart-bar {
+  fill: color-mix(in oklab, var(--primary) 85%, transparent);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  rx: var(--radius-xs);
+  transition: fill var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.chart-bar:hover,
+.chart-bar.hovered {
+  fill: var(--primary);
+}
+
+.chart-bar.secondary-bar {
+  fill: color-mix(in oklab, var(--info) 85%, transparent);
+  stroke: var(--info);
+}
+
+.chart-bar.secondary-bar:hover,
+.chart-bar.secondary-bar.hovered {
+  fill: var(--info);
+}
+
+.chart-axis-text {
+  font-size: 11px;
+  fill: var(--muted-foreground);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.chart-tooltip-bg {
+  fill: var(--popover);
+  stroke: var(--border);
+  stroke-width: 1;
+  rx: var(--radius-sm);
+  filter: drop-shadow(var(--shadow-md));
+}
+
+.chart-tooltip-title {
+  fill: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.chart-tooltip-value {
+  fill: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accent highlight badges for icons */
+.bg-success-light {
+  background-color: color-mix(in oklab, var(--success) 12%, transparent) !important;
+}
+
+.text-success {
+  color: var(--success) !important;
+}
+
+.bg-destructive-light {
+  background-color: color-mix(in oklab, var(--destructive) 12%, transparent) !important;
+}
+
+.text-destructive {
+  color: var(--destructive) !important;
+}
+
+.analytics-metric-card {
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.analytics-metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in oklab, var(--border) 60%, var(--primary));
+}
+
+/* Donut Pie Chart CSS */
+.donut-chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-2) 0;
+}
+
+@media (min-width: 480px) {
+  .donut-chart-container {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: var(--space-4);
+  }
+}
+
+.donut-chart-visual {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  flex-shrink: 0;
+}
+
+.donut-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.donut-slice {
+  transition: stroke-width var(--dur-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.donut-center-label {
+  fill: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.donut-center-value {
+  fill: var(--foreground);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Geist Mono', monospace;
+}
+
+.donut-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  width: 100%;
+  max-width: 280px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.legend-item:hover,
+.legend-item.active {
+  background-color: var(--muted);
+  transform: translateX(4px);
+}
+
+.legend-indicator-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.legend-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.legend-value-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.legend-percent {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.legend-amount {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+  font-family: 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+

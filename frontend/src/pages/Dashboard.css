@@ -1,0 +1,200 @@
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+}
+
+.dashboard-sections-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-sections-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.breakdown-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.breakdown-category-name {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.breakdown-category-amount {
+  font-family: 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.breakdown-bar-bg {
+  height: 6px;
+  background-color: var(--muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.breakdown-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), color-mix(in oklab, var(--primary) 70%, var(--accent)));
+  border-radius: var(--radius-full);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+.recent-expense-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recent-expense-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.recent-expense-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recent-expense-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.recent-expense-date {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.recent-expense-amount {
+  font-family: 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--foreground);
+}
+
+/* Chart CSS (Premium Custom SVG Trend Chart) */
+.chart-card {
+  margin-bottom: var(--space-6);
+}
+
+.chart-svg-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) 0;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 600px;
+}
+
+.chart-grid-line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.chart-line {
+  stroke: var(--primary);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 8px color-mix(in oklab, var(--primary) 20%, transparent));
+}
+
+.chart-dot {
+  fill: var(--card);
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  transition: r var(--dur-fast) var(--ease-out), fill var(--dur-fast) var(--ease-out);
+}
+
+.chart-dot:hover {
+  fill: var(--primary);
+}
+
+.chart-axis-text {
+  font-size: 11px;
+  fill: var(--muted-foreground);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.chart-tooltip-bg {
+  fill: var(--popover);
+  stroke: var(--border);
+  stroke-width: 1;
+  rx: var(--radius-sm);
+  filter: drop-shadow(var(--shadow-md));
+}
+
+.chart-tooltip-title {
+  fill: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.chart-tooltip-value {
+  fill: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-metric-card {
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.dashboard-metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in oklab, var(--border) 60%, var(--primary));
+}
+
+/* ── Mobile (≤ 768px) ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .metric-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
